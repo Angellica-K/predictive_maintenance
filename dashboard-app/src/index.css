@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Slim, modern scrollbars for the sidebar / scrollable panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C7D2E3 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #C7D2E3;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #9FB0CC;
+}
+
+/* Dark-surface scrollbar (sidebar) */
+aside *::-webkit-scrollbar-thumb {
+  background-color: #33517F;
+}
+aside * {
+  scrollbar-color: #33517F transparent;
+}
+
+/* Subtle fade-in for section content when switching pages/filters */
+@keyframes dash-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dash-fade-in {
+  animation: dash-fade-in 0.25s ease-out;
+}
+
+/* Deliberately obnoxious - the whole point is that it's hard to ignore */
+@keyframes alarm-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.55); transform: scale(1); }
+  50% { box-shadow: 0 0 0 14px rgba(214, 40, 40, 0); transform: scale(1.04); }
+}
+@keyframes alarm-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+.alarm-siren-btn {
+  animation: alarm-pulse 1.1s infinite, alarm-shake 0.6s infinite;
+}
